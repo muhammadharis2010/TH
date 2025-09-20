@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trend Hyper — Shop the Hype</title>
+  <meta name="description" content="Trend Hyper — general dropshipping store. Shop trending products across categories." />
+  <!-- Favicon placeholder: replace /assets/favicon.png -->
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+    /* -------------------------
+       Simple responsive CSS
+       Replace colors, fonts, images as needed
+       -------------------------*/
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#06b6d4; /* cyan */
+      --accent-2:linear-gradient(90deg,#8b5cf6,#ec4899);
+      --white:#ffffff;
+      --radius:12px;
+      --max:1180px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#0b1020 0%, #071026 100%);color:var(--white)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:700;color:#04111a}
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-link{color:var(--muted);font-size:14px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:28px 0}
+    .hero-card{background:rgba(255,255,255,0.03);padding:28px;border-radius:16px}
+    .hero h2{margin:0 0 8px;font-size:28px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .cta{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--accent);color:#04202a;font-weight:700}
+
+    /* Search */
+    .search{display:flex;gap:10px;margin-top:12px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:0;background:#0b1220;color:var(--white)}
+
+    /* Categories */
+    .cats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .cat{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:12px;border-radius:12px}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .price{font-weight:700}
+    .small{font-size:13px;color:var(--muted)}
+    .btn{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--accent);color:#04202a;font-weight:700}
+
+    /* Cart */
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;right:-8px;top:-8px;background:#ef4444;color:white;border-radius:999px;padding:4px 8px;font-size:12px}
+
+    footer{margin-top:36px;padding:28px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      .hero h2{font-size:22px}
+    }
+
+    /* Small utilities */
+    .flex{display:flex;align-items:center;gap:12px}
+    .muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TH</div>
+        <div>
+          <h1>Trend Hyper</h1>
+          <div class="muted" style="font-size:12px">Shop the Hype — Trend Hyper</div>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="#">Home</a>
+        <a class="nav-link" href="#shop">Shop</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <div class="cart-btn">
+          <button id="cartToggle" class="btn">Cart</button>
+          <div id="cartCount" class="cart-count" style="display:none">0</div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>New dropshipping arrivals — hand picked for you</h2>
+        <p>Trending gadgets, accessories, beauty, home — curated daily. Free shipping over $49.</p>
+        <a href="#shop" class="cta">Shop Trending</a>
+        <div class="search">
+          <input id="searchInput" placeholder="Search products, e.g. earbuds, watch" />
+          <button id="searchBtn" class="btn">Search</button>
+        </div>
+        <div class="cats" id="categories">
+          <!-- categories added by JS -->
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:var(--accent-2);padding:20px;border-radius:12px;color:#fff;min-height:140px;display:flex;flex-direction:column;justify-content:center">
+          <h3 style="margin:0">Flash Sale</h3>
+          <div style="margin-top:8px">Up to 50% off selected items. Limited time.</div>
+          <div style="margin-top:12px;font-weight:700">Use code: HYPE10</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.02);padding:18px;border-radius:12px">
+          <h4 style="margin:0 0 8px">Why Trend Hyper?</h4>
+          <ul class="muted" style="margin:0;padding-left:18px">
+            <li>Fast shipping options</li>
+            <li>Secure checkout</li>
+            <li>Curated trending products</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2 style="margin-top:8px">Featured Products</h2>
+      <div id="productGrid" class="grid" style="margin-top:12px">
+        <!-- products injected by JS -->
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:26px">
+      <h3>About Trend Hyper</h3>
+      <p class="muted">Trend Hyper (TH) is your one-stop dropshipping store for trending products across categories — gadgets, fashion, beauty, home & more. We're focused on great product selection and smooth shopping experience.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h3>Contact</h3>
+      <p class="muted">Questions? Email us at <a href="mailto:support@trendhyper.com">support@trendhyper.com</a> or use the form below.</p>
+      <form id="contactForm" style="display:flex;flex-direction:column;gap:8px;max-width:520px">
+        <input placeholder="Your name" required style="padding:10px;border-radius:8px;border:0;background:#071026;color:var(--white)" />
+        <input placeholder="Your email" type="email" required style="padding:10px;border-radius:8px;border:0;background:#071026;color:var(--white)" />
+        <textarea placeholder="Message" rows="4" style="padding:10px;border-radius:8px;border:0;background:#071026;color:var(--white)"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="flex" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <strong>Trend Hyper</strong>
+          <div class="muted">Shop the Hype</div>
+        </div>
+        <div class="muted">© Trend Hyper — All rights reserved</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Simple JS for demo: product data, search, cart (localStorage) -->
+  <script>
+    // ===== Sample product data - replace with your real data or API =====
+    const products = [
+      {id:1,name:'Wireless Earbuds',category:'Electronics',price:29.99,img:'https://images.unsplash.com/photo-1585386959984-a415522ac4b1?auto=format&fit=crop&w=800&q=60'},
+      {id:2,name:'Smartwatch Pro',category:'Gadgets',price:59.99,img:'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=800&q=60'},
+      {id:3,name:'LED Ring Light',category:'Accessories',price:19.99,img:'https://images.unsplash.com/photo-1580894908361-5f68bba2e8b0?auto=format&fit=crop&w=800&q=60'},
+      {id:4,name:'Minimalist Wallet',category:'Fashion',price:14.99,img:'https://images.unsplash.com/photo-1603354354728-6bff36b1e0b7?auto=format&fit=crop&w=800&q=60'},
+      {id:5,name:'Portable Blender',category:'Home',price:34.99,img:'https://images.unsplash.com/photo-1606851094035-3b5ecb3955b1?auto=format&fit=crop&w=800&q=60'},
+      {id:6,name:'Travel Organizer',category:'Travel',price:12.99,img:'https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=800&q=60'},
+    ];
+
+    // Categories
+    const cats = Array.from(new Set(products.map(p=>p.category)));
+
+    // Render categories
+    const catWrap = document.getElementById('categories');
+    cats.forEach(c=>{
+      const el = document.createElement('div');el.className='cat';el.textContent=c;catWrap.appendChild(el);
+    });
+
+    // Render product grid
+    const grid = document.getElementById('productGrid');
+    function showProducts(list){
+      grid.innerHTML='';
+      list.forEach(p=>{
+        const el = document.createElement('div');el.className='card';
+        el.innerHTML=`
+          <img src="${p.img}" alt="${p.name}" />
+          <h3>${p.name}</h3>
+          <div class="small">${p.category}</div>
+          <div class="price">$${p.price.toFixed(2)}</div>
+          <button class="btn" onclick="addToCart(${p.id})">Add to cart</button>
+        `;
+        grid.appendChild(el);
+      });
+    }
+    showProducts(products);
+
+    // Simple search
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q){showProducts(products);return}
+      const filtered = products.filter(p=>p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      showProducts(filtered);
+    });
+
+    // Cart using localStorage
+    const CART_KEY = 'trendhyper_cart_v1';
+    function getCart(){
+      return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    }
+    function saveCart(c){
+      localStorage.setItem(CART_KEY, JSON.stringify(c));
+      updateCartCount();
+    }
+    function addToCart(id){
+      const prod = products.find(p=>p.id===id);
+      if(!prod) return;
+      const cart = getCart();
+      const found = cart.find(i=>i.id===id);
+      if(found) found.qty++;
+      else cart.push({id:prod.id,name:prod.name,price:prod.price,qty:1});
+      saveCart(cart);
+      alert(prod.name + ' added to cart');
+    }
+    function updateCartCount(){
+      const c = getCart();
+      const total = c.reduce((s,i)=>s+i.qty,0);
+      const el = document.getElementById('cartCount');
+      if(total>0){el.style.display='block';el.textContent=total}else el.style.display='none';
+    }
+    updateCartCount();
+
+    // Cart toggle - for demo it just shows items in alert
+    document.getElementById('cartToggle').addEventListener('click',()=>{
+      const c = getCart();
+      if(c.length===0) return alert('Cart is empty');
+      const lines = c.map(i=>`${i.name} x${i.qty} — $${(i.price*i.qty).toFixed(2)}`);
+      const total = c.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);
+      alert(lines.join('\n') + '\n\nTotal: $' + total + '\n\n(This is a demo cart. Integrate with payment gateway later.)');
+    });
+
+    // Contact form demo
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      alert('Thank you! Message received. We will contact you at the given email.');
+      e.target.reset();
+    });
+
+    // Quick note: replace sample product images with your CDN or supplier images.
+  </script>
+</body>
+</html>
